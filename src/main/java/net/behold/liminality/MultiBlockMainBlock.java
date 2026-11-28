@@ -1,11 +1,53 @@
 package net.behold.liminality;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.context.BlockPlaceContext;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import org.jspecify.annotations.Nullable;
 
 public class MultiBlockMainBlock extends Block {
 
     public MultiBlockMainBlock(BlockBehaviour.Properties properties) {
         super(properties);
+    }
+
+    @Override
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        BlockPos helperPos =context.getClickedPos().above() ;
+
+        if (!context.getLevel().isEmptyBlock(helperPos)) {
+            return null;
+        }
+
+        return super.getStateForPlacement(context);
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
+        if (level.getBlockState(pos.above()).is(ModBlocks.MULTIBLOCK_HELPER.get())) {
+            level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 3);
+        }
+
+        return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    public void setPlacedBy (
+            Level level,
+            BlockPos pos,
+            BlockState state,
+            LivingEntity placer,
+            ItemStack itemStack
+    ) {
+        super.setPlacedBy(level, pos, state, placer, itemStack);
+
+        level.setBlock(pos.above(), ModBlocks.MULTIBLOCK_HELPER.get().defaultBlockState(), 3);
     }
 }
