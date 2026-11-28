@@ -1,5 +1,5 @@
 {
-  "parent": "minecraft:block/cube_all",
+  "parent": "liminality:block/basic_cube_uv",
   "textures": {
     "all": "liminality:block/test_block"
   }
