@@ -5,12 +5,15 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import org.jspecify.annotations.Nullable;
 
 
-public class MultiBlockHelperBlock extends Block{
+public class MultiBlockHelperBlock extends Block implements EntityBlock {
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
@@ -24,6 +27,11 @@ public class MultiBlockHelperBlock extends Block{
         }
 
         return super.playerWillDestroy(level, pos, state, player);
+    }
+
+    @Override
+    public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
+        return new MultiBlockHelperBlockEntity(blockPos, blockState);
     }
 
     public MultiBlockHelperBlock(BlockBehaviour.Properties properties) {

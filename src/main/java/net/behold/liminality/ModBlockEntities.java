@@ -14,9 +14,9 @@ public class ModBlockEntities {
     public static final Supplier<BlockEntityType<MultiBlockHelperBlockEntity>> MULTIBLOCK_HELPER =
             BLOCK_ENTITIES.register(
                     "multiblock_helper",
-                    () -> BlockEntityType.Builder.of(
+                    () -> new BlockEntityType<>(
                             MultiBlockHelperBlockEntity::new,
                             ModBlocks.MULTIBLOCK_HELPER.get()
-                    ).build(null)
+                    )
             );
 }

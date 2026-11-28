@@ -62,6 +62,12 @@ public class MultiBlockMainBlock extends Block {
                     ModBlocks.MULTIBLOCK_HELPER.get().defaultBlockState(),
                     3
             );
+            MultiBlockHelperBlockEntity helperEntity =
+                    (MultiBlockHelperBlockEntity) level.getBlockEntity(pos.above(y));
+
+            if (helperEntity != null) {
+                helperEntity.setOwnerPos(pos);
+            }
         }
     }
 }
