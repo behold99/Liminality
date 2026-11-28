@@ -2,6 +2,7 @@ package net.behold.liminality;
 
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -23,6 +24,13 @@ public class ModBlocks {
     // Add new blocks here.
     public static final DeferredBlock<Block> TEST_BLOCK =
             registerBlock("test_block");
+
+    public static final DeferredBlock<MultiBlockMainBlock> MULTIBLOCK_TEST =
+            BLOCKS.registerBlock(
+                    "multiblock_test",
+                    MultiBlockMainBlock::new,
+                    () -> BlockBehaviour.Properties.of()
+            );
 
 
 
