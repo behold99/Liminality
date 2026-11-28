@@ -25,42 +25,48 @@ public class MultiBlockMainBlock extends Block {
     }
 
     @Override
-    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {for (int x = 0; x < dimensions.width(); x++) {
-        for (int y = 0; y < dimensions.height(); y++) {
-            for (int z = 0; z < dimensions.depth(); z++) {
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
+        for (int x = 0; x < dimensions.width(); x++) {
+            for (int y = 0; y < dimensions.height(); y++) {
+                for (int z = 0; z < dimensions.depth(); z++) {
 
-                if (x == 0 && y == 0 && z == 0) {
-                    continue;
-                }
+                    if (x == 0 && y == 0 && z == 0) {
+                        continue;
+                    }
 
-                BlockPos helperPos = context.getClickedPos().offset(x, y, z);
+                    BlockPos helperPos = context.getClickedPos().offset(x, y, z);
 
-                if (!context.getLevel().isEmptyBlock(helperPos)) {
-                    return null;
+                    if (!context.getLevel().isEmptyBlock(helperPos)) {
+                        return null;
+                    }
                 }
             }
         }
+            return super.getStateForPlacement(context);
     }
-        return super.getStateForPlacement(context);
-    }
+
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        for (int y = 1; y < dimensions.height(); y++) {
-            BlockPos helperPos = pos.above(y);
+        for (int y = 0; y < dimensions.height(); y++) {
+            for (int x = 0; x < dimensions.width(); x++) {
+                for (int z = 0; z < dimensions.depth(); z++) {
 
-            MultiBlockHelperBlockEntity helperEntity =
-                    (MultiBlockHelperBlockEntity) level.getBlockEntity(helperPos);
+                    BlockPos helperPos = pos.offset(x, y, z);
 
-            if (helperEntity != null && pos.equals(helperEntity.getOwnerPos())) {
-                level.setBlock(
-                        helperPos,
-                        Blocks.AIR.defaultBlockState(),
-                        3
-                );
+                    MultiBlockHelperBlockEntity helperEntity =
+                            (MultiBlockHelperBlockEntity) level.getBlockEntity(helperPos);
+
+                    if (helperEntity != null && pos.equals(helperEntity.getOwnerPos())) {
+                        level.setBlock(
+                                helperPos,
+                                Blocks.AIR.defaultBlockState(),
+                                3
+                        );
+                    }
+                }
             }
         }
-
         return super.playerWillDestroy(level, pos, state, player);
     }
 
