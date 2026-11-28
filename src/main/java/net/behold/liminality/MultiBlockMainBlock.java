@@ -14,16 +14,24 @@ import org.jspecify.annotations.Nullable;
 
 public class MultiBlockMainBlock extends Block {
 
-    public MultiBlockMainBlock(BlockBehaviour.Properties properties) {
+    private final MultiBlockDimensions dimensions;
+
+    public MultiBlockMainBlock(
+            BlockBehaviour.Properties properties,
+            MultiBlockDimensions dimensions
+    ) {
         super(properties);
+        this.dimensions = dimensions;
     }
 
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        BlockPos helperPos =context.getClickedPos().above() ;
+        for (int y = 1; y < dimensions.height(); y++) {
+            BlockPos helperPos = context.getClickedPos().above(y);
 
-        if (!context.getLevel().isEmptyBlock(helperPos)) {
-            return null;
+            if (!context.getLevel().isEmptyBlock(helperPos)) {
+                return null;
+            }
         }
 
         return super.getStateForPlacement(context);
@@ -48,6 +56,12 @@ public class MultiBlockMainBlock extends Block {
     ) {
         super.setPlacedBy(level, pos, state, placer, itemStack);
 
-        level.setBlock(pos.above(), ModBlocks.MULTIBLOCK_HELPER.get().defaultBlockState(), 3);
+        for (int y = 1; y < dimensions.height(); y++) {
+            level.setBlock(
+                    pos.above(y),
+                    ModBlocks.MULTIBLOCK_HELPER.get().defaultBlockState(),
+                    3
+            );
+        }
     }
 }

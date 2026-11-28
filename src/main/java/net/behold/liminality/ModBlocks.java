@@ -28,7 +28,10 @@ public class ModBlocks {
     public static final DeferredBlock<MultiBlockMainBlock> MULTIBLOCK_TEST =
             BLOCKS.registerBlock(
                     "multiblock_test",
-                    MultiBlockMainBlock::new,
+                   properties -> new MultiBlockMainBlock(
+                           properties,
+                           new MultiBlockDimensions(1, 2, 1)
+                   ),
                     () -> BlockBehaviour.Properties.of()
             );
 
