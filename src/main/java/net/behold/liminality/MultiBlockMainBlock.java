@@ -24,6 +24,32 @@ public class MultiBlockMainBlock extends Block {
         this.dimensions = dimensions;
     }
 
+    public void destroyStructure(Level level, BlockPos pos) {
+        for (int y = 0; y < dimensions.height(); y++) {
+            for (int x = 0; x < dimensions.width(); x++) {
+                for (int z = 0; z < dimensions.depth(); z++) {
+
+                    if (x == 0 && y == 0 && z == 0) {
+                        continue;
+                    }
+
+                    BlockPos helperPos = pos.offset(x, y, z);
+
+                    MultiBlockHelperBlockEntity helperEntity =
+                            (MultiBlockHelperBlockEntity) level.getBlockEntity(helperPos);
+
+                    if (helperEntity != null && pos.equals(helperEntity.getOwnerPos())) {
+                        level.setBlock(
+                                helperPos,
+                                Blocks.AIR.defaultBlockState(),
+                                3
+                        );
+                    }
+                }
+            }
+        }
+    }
+
     @Override
     public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
         for (int x = 0; x < dimensions.width(); x++) {
@@ -48,29 +74,8 @@ public class MultiBlockMainBlock extends Block {
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        for (int y = 0; y < dimensions.height(); y++) {
-            for (int x = 0; x < dimensions.width(); x++) {
-                for (int z = 0; z < dimensions.depth(); z++) {
+        destroyStructure(level, pos);
 
-                    if (x == 0 && y == 0 && z == 0) {
-                        continue;
-                    }
-
-                    BlockPos helperPos = pos.offset(x, y, z);
-
-                    MultiBlockHelperBlockEntity helperEntity =
-                            (MultiBlockHelperBlockEntity) level.getBlockEntity(helperPos);
-
-                    if (helperEntity != null && pos.equals(helperEntity.getOwnerPos())) {
-                        level.setBlock(
-                                helperPos,
-                                Blocks.AIR.defaultBlockState(),
-                                3
-                        );
-                    }
-                }
-            }
-        }
         return super.playerWillDestroy(level, pos, state, player);
     }
 

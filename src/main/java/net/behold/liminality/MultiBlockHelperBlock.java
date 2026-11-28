@@ -26,11 +26,18 @@ public class MultiBlockHelperBlock extends Block implements EntityBlock {
                 (MultiBlockHelperBlockEntity) level.getBlockEntity(pos);
 
         if (helperEntity != null && helperEntity.getOwnerPos() != null) {
-            level.setBlock(
-                    helperEntity.getOwnerPos(),
-                    Blocks.AIR.defaultBlockState(),
-                    3
-            );
+            BlockState ownerState = level.getBlockState(helperEntity.getOwnerPos());
+            if (ownerState.getBlock() instanceof MultiBlockMainBlock mainBlock) {
+                mainBlock.destroyStructure(level, helperEntity.getOwnerPos());
+                level.setBlock(
+                        helperEntity.getOwnerPos(),
+                        Blocks.AIR.defaultBlockState(),
+                        3
+                );
+
+            }
+
+
         }
 
         return super.playerWillDestroy(level, pos, state, player);
