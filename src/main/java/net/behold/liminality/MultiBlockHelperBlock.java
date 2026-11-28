@@ -19,7 +19,7 @@ public class MultiBlockHelperBlock extends Block{
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (level.getBlockState(pos.below()).is(ModBlocks.MULTIBLOCK_TEST.get())) {
+        if (level.getBlockState(pos.below()).getBlock() instanceof MultiBlockMainBlock) {
             level.setBlock(pos.below(), Blocks.AIR.defaultBlockState(), 3);
         }
 
