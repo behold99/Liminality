@@ -42,8 +42,8 @@ public class MultiBlockMainBlock extends Block {
                 }
             }
         }
-            return super.getStateForPlacement(context);
-
+        return super.getStateForPlacement(context);
+    }
 
 
     @Override
