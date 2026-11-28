@@ -32,6 +32,20 @@ public class ModBlocks {
                     () -> BlockBehaviour.Properties.of()
             );
 
+    public static final DeferredBlock<MultiBlockHelperBlock> MULTIBLOCK_HELPER =
+            BLOCKS.registerBlock(
+                    "multiblock_helper",
+                    MultiBlockHelperBlock::new,
+                    () -> BlockBehaviour.Properties.of()
+            );
+
+    static {
+        DeferredItem<BlockItem> item =
+                ITEMS.registerSimpleBlockItem("multiblock_test", MULTIBLOCK_TEST);
+
+        BLOCK_ITEMS.add(item);
+    }
+
 
 
 
@@ -44,6 +58,8 @@ public class ModBlocks {
                 ITEMS.registerSimpleBlockItem(name, block);
 
         BLOCK_ITEMS.add(item);
+
+
 
         return block;
 

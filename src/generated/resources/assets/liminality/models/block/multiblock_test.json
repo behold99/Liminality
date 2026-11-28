@@ -1,0 +1,6 @@
+{
+  "parent": "liminality:block/basic_cube_uv",
+  "textures": {
+    "all": "liminality:block/multiblock_test"
+  }
+}
