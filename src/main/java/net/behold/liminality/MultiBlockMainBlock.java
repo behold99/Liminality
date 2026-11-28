@@ -52,6 +52,10 @@ public class MultiBlockMainBlock extends Block {
             for (int x = 0; x < dimensions.width(); x++) {
                 for (int z = 0; z < dimensions.depth(); z++) {
 
+                    if (x == 0 && y == 0 && z == 0) {
+                        continue;
+                    }
+
                     BlockPos helperPos = pos.offset(x, y, z);
 
                     MultiBlockHelperBlockEntity helperEntity =
