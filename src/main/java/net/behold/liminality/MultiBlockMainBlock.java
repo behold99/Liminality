@@ -25,15 +25,22 @@ public class MultiBlockMainBlock extends Block {
     }
 
     @Override
-    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {
-        for (int y = 1; y < dimensions.height(); y++) {
-            BlockPos helperPos = context.getClickedPos().above(y);
+    public @Nullable BlockState getStateForPlacement(BlockPlaceContext context) {for (int x = 0; x < dimensions.width(); x++) {
+        for (int y = 0; y < dimensions.height(); y++) {
+            for (int z = 0; z < dimensions.depth(); z++) {
 
-            if (!context.getLevel().isEmptyBlock(helperPos)) {
-                return null;
+                if (x == 0 && y == 0 && z == 0) {
+                    continue;
+                }
+
+                BlockPos helperPos = context.getClickedPos().offset(x, y, z);
+
+                if (!context.getLevel().isEmptyBlock(helperPos)) {
+                    return null;
+                }
             }
         }
-
+    }
         return super.getStateForPlacement(context);
     }
 
@@ -67,17 +74,30 @@ public class MultiBlockMainBlock extends Block {
     ) {
         super.setPlacedBy(level, pos, state, placer, itemStack);
 
-        for (int y = 1; y < dimensions.height(); y++) {
-            level.setBlock(
-                    pos.above(y),
-                    ModBlocks.MULTIBLOCK_HELPER.get().defaultBlockState(),
-                    3
-            );
-            MultiBlockHelperBlockEntity helperEntity =
-                    (MultiBlockHelperBlockEntity) level.getBlockEntity(pos.above(y));
+        for (int y = 0; y < dimensions.height(); y++) {
+            for (int x = 0; < dimensions.width(); x++) {
+                for (int x = 0; < dimensions.depth(); z++) {
 
-            if (helperEntity != null) {
-                helperEntity.setOwnerPos(pos);
+    if (x == 0 && y == 0 && z == 0) {
+        continue;
+    }
+
+    BlockPos helperPos = pos.offset(x, y , z);
+
+    level.setBlock(
+            helperPos,
+            ModBlocks.MULTIBLOCK_HELPER.get().defaultBlockState(),
+            3
+    );
+
+    MultiBlockHelperBlockEntity helperEntity =
+            (MultiBlockHelperBlockEntity) level.getBlockEntity(helperPos);
+
+    if (helperEntity != null) {
+        helperEntity.setOwnerPos(pos);
+    }
+
+                }
             }
         }
     }
