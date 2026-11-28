@@ -75,8 +75,8 @@ public class MultiBlockMainBlock extends Block {
         super.setPlacedBy(level, pos, state, placer, itemStack);
 
         for (int y = 0; y < dimensions.height(); y++) {
-            for (int x = 0; < dimensions.width(); x++) {
-                for (int x = 0; < dimensions.depth(); z++) {
+            for (int x = 0; x< dimensions.width(); x++) {
+                for (int z = 0; z < dimensions.depth(); z++) {
 
     if (x == 0 && y == 0 && z == 0) {
         continue;
