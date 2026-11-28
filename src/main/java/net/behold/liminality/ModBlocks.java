@@ -1,5 +1,6 @@
 package net.behold.liminality;
 
+
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -39,7 +40,7 @@ public class ModBlocks {
             BLOCKS.registerBlock(
                     "multiblock_helper",
                     MultiBlockHelperBlock::new,
-                    () -> BlockBehaviour.Properties.of()
+                    () -> BlockBehaviour.Properties.of().noOcclusion()
             );
 
     static {
