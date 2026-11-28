@@ -39,8 +39,19 @@ public class MultiBlockMainBlock extends Block {
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (level.getBlockState(pos.above()).is(ModBlocks.MULTIBLOCK_HELPER.get())) {
-            level.setBlock(pos.above(), Blocks.AIR.defaultBlockState(), 3);
+        for (int y = 1; y < dimensions.height(); y++) {
+            BlockPos helperPos = pos.above(y);
+
+            MultiBlockHelperBlockEntity helperEntity =
+                    (MultiBlockHelperBlockEntity) level.getBlockEntity(helperPos);
+
+            if (helperEntity != null && pos.equals(helperEntity.getOwnerPos())) {
+                level.setBlock(
+                        helperPos,
+                        Blocks.AIR.defaultBlockState(),
+                        3
+                );
+            }
         }
 
         return super.playerWillDestroy(level, pos, state, player);
