@@ -16,6 +16,18 @@ import net.minecraft.world.entity.player.Player;
 
 public class ModelBlock extends BaseEntityBlock {
 
+    public Direction getFacing(BlockState state) {
+        return state.getValue(FACING);
+    }
+
+    public MultiBlockDimensions getDimensions() {
+        return dimensions;
+    }
+
+
+
+
+
     private BlockPos getStructurePos(BlockPos pos, int x, int y, int z, Direction facing) {
         return switch (facing) {
             case SOUTH -> pos.offset(x, y, z);

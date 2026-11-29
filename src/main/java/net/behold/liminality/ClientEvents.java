@@ -6,6 +6,8 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import com.geckolib.renderer.GeoBlockRenderer;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 
 @EventBusSubscriber(modid = Liminality.MOD_ID, value = Dist.CLIENT)
 public class ClientEvents {
@@ -22,7 +24,41 @@ public class ClientEvents {
                     ) {
                         @Override
                         public AABB getRenderBoundingBox(ModelBlockEntity blockEntity) {
-                            return AABB.INFINITE;
+                            BlockPos pos = blockEntity.getBlockPos();
+                            ModelBlock block = (ModelBlock) blockEntity.getBlockState().getBlock();
+
+                            MultiBlockDimensions dimensions = block.getDimensions();
+                            Direction facing = block.getFacing(blockEntity.getBlockState());
+
+                            return switch (facing) {
+                                case SOUTH -> new AABB(
+                                        pos.getX(), pos.getY(), pos.getZ(),
+                                        pos.getX() + dimensions.width(),
+                                        pos.getY() +dimensions.height(),
+                                        pos.getZ() +dimensions.depth()
+                                );
+                                case NORTH -> new AABB(
+                                        pos.getX() - dimensions.width() + 1, pos.getY(), pos.getZ() -dimensions.depth() + 1,
+                                        pos.getX() + 1, pos.getY() + dimensions.height(), pos.getZ() + 1
+                                );
+                                case EAST -> new AABB(
+                                        pos.getX(),
+                                        pos.getY(),
+                                        pos.getZ(),
+                                        pos.getX() + dimensions.depth(),
+                                        pos.getY() + dimensions.height(),
+                                        pos.getZ() + 1
+                                );
+                                case WEST -> new AABB(
+                                        pos.getX(),
+                                        pos.getY(),
+                                        pos.getZ(),
+                                        pos.getX() + dimensions.depth(),
+                                        pos.getY() + dimensions.height(),
+                                        pos.getZ() + dimensions.width()
+                                );
+                                default -> AABB.INFINITE;
+                            };
                         }
                     }
             );
