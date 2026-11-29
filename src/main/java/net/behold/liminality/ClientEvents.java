@@ -12,5 +12,14 @@ public class ClientEvents {
         @SubscribeEvent
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
 
+            event.registerBlockEntityRenderer(
+                    ModBlockEntities.MODEL_BLOCK_ENTITY.get(),
+                    context -> new GeoBlockRenderer<>(
+                            context,
+                            ModBlockEntities.MODEL_BLOCK_ENTITY.get()
+
+                    )
+            );
+
         }
     }

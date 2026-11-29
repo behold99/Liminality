@@ -47,7 +47,7 @@ public class ModBlocks {
             BLOCKS.registerBlock(
                     "glass_hospital_door",
                     ModelBlock::new,
-                    () -> BlockBehaviour.Properties.of()
+                    () -> BlockBehaviour.Properties.of().noOcclusion()
             );
 
     static {
