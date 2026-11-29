@@ -46,7 +46,10 @@ public class ModBlocks {
     public static final DeferredBlock<ModelBlock> GLASS_HOSPITAL_DOOR =
             BLOCKS.registerBlock(
                     "glass_hospital_door",
-                    ModelBlock::new,
+                    properties -> new ModelBlock(
+                            properties,
+                            new MultiBlockDimensions(2,1, 1)
+                    ),
                     () -> BlockBehaviour.Properties.of().noOcclusion()
             );
 
