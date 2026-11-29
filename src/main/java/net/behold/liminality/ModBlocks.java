@@ -51,13 +51,12 @@ public class ModBlocks {
                     "glass_hospital_door",
                     new MultiBlockDimensions(4,3,1)
             );
+    public static final DeferredBlock<ModelBlock> HOSPITAL_DOUBLE_DOOR =
+            registerModelBlock(
+                    "hospital_double_door",
+                    new MultiBlockDimensions(3,3,1)
+            );
 
-    static {
-        DeferredItem<BlockItem> item =
-                ITEMS.registerSimpleBlockItem("glass_hospital_door", GLASS_HOSPITAL_DOOR);
-
-        BLOCK_ITEMS.add(item);
-    }
 
 
     private static DeferredBlock<Block> registerBlock(String name) {
