@@ -48,7 +48,7 @@ public class ModBlocks {
                     "glass_hospital_door",
                     properties -> new ModelBlock(
                             properties,
-                            new MultiBlockDimensions(2,1, 1)
+                            new MultiBlockDimensions(4,3, 1)
                     ),
                     () -> BlockBehaviour.Properties.of().noOcclusion()
             );
