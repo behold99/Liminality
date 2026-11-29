@@ -43,9 +43,16 @@ public class ModBlocks {
                     () -> BlockBehaviour.Properties.of().noOcclusion()
             );
 
+    public static final DeferredBlock<ModelBlock> GLASS_HOSPITAL_DOOR =
+            BLOCKS.registerBlock(
+                    "glass_hospital_door",
+                    ModelBlock::new,
+                    () -> BlockBehaviour.Properties.of()
+            );
+
     static {
         DeferredItem<BlockItem> item =
-                ITEMS.registerSimpleBlockItem("multiblock_test", MULTIBLOCK_TEST);
+                ITEMS.registerSimpleBlockItem("glass_hospital_door", GLASS_HOSPITAL_DOOR);
 
         BLOCK_ITEMS.add(item);
     }

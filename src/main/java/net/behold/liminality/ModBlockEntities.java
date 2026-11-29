@@ -21,7 +21,7 @@ public class ModBlockEntities {
             );
     public static final Supplier<BlockEntityType<ModelBlockEntity>> MODEL_BLOCK_ENTITY =
             BLOCK_ENTITIES.register(
-                    "model_block_entity",
+                    "glass_hospital_door",
                     () -> new BlockEntityType<>(
                             ModelBlockEntity::new,
                             ModBlocks.GLASS_HOSPITAL_DOOR.get()
