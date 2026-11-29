@@ -36,7 +36,7 @@ public class MultiBlockMainBlock extends HorizontalDirectionalBlock {
             case SOUTH -> pos.offset(x, y, z);
             case NORTH -> pos.offset(-x, y, -z);
             case EAST -> pos.offset(z, y, -x);
-            case WEST -> pos.offset(-z, y, z);
+            case WEST -> pos.offset(-z, y, x);
             default -> pos;
         };
     }
