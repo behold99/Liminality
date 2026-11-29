@@ -23,7 +23,7 @@ public class ModBlockEntities {
             BLOCK_ENTITIES.register(
                     "model_block_entity",
                     () -> new BlockEntityType<>(
-                            ModelBlockEntity::new
+                            ModelBlockEntity::new,
                             ModBlocks.GLASS_HOSPITAL_DOOR.get()
                     )
             );
