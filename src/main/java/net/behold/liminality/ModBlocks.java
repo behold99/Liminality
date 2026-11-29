@@ -22,6 +22,9 @@ public class ModBlocks {
     public static final List<DeferredItem<BlockItem>> BLOCK_ITEMS =
             new ArrayList<>();
 
+    public static final List<DeferredBlock<ModelBlock>> MODEL_BLOCKS =
+            new ArrayList<>();
+
     // Add new blocks here.
     public static final DeferredBlock<Block> TEST_BLOCK =
             registerBlock("test_block");
@@ -44,13 +47,9 @@ public class ModBlocks {
             );
 
     public static final DeferredBlock<ModelBlock> GLASS_HOSPITAL_DOOR =
-            BLOCKS.registerBlock(
+            registerModelBlock(
                     "glass_hospital_door",
-                    properties -> new ModelBlock(
-                            properties,
-                            new MultiBlockDimensions(4,3, 1)
-                    ),
-                    () -> BlockBehaviour.Properties.of().noOcclusion()
+                    new MultiBlockDimensions(4,3,1)
             );
 
     static {
@@ -59,10 +58,6 @@ public class ModBlocks {
 
         BLOCK_ITEMS.add(item);
     }
-
-
-
-
 
 
     private static DeferredBlock<Block> registerBlock(String name) {
@@ -78,5 +73,24 @@ public class ModBlocks {
         return block;
 
 
+    }
+
+    private static DeferredBlock<ModelBlock> registerModelBlock(
+            String name,
+            MultiBlockDimensions dimensions
+    ) {
+        DeferredBlock<ModelBlock> block = BLOCKS.registerBlock(
+                name,
+                properties -> new ModelBlock(properties, dimensions),
+                () -> BlockBehaviour.Properties.of().noOcclusion()
+        );
+
+        DeferredItem<BlockItem> item =
+                ITEMS.registerSimpleBlockItem(name, block);
+
+        BLOCK_ITEMS.add(item);
+        MODEL_BLOCKS.add(block);
+
+        return block;
     }
 }

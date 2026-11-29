@@ -19,7 +19,7 @@ public class ClientEvents {
                     ModBlockEntities.MODEL_BLOCK_ENTITY.get(),
                     context -> new GeoBlockRenderer<>(
                             context,
-                            ModBlockEntities.MODEL_BLOCK_ENTITY.get()
+                            new ModelBlockGeoModel()
 
                     ) {
                         @Override

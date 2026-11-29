@@ -1,6 +1,7 @@
 package net.behold.liminality;
 
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -24,7 +25,9 @@ public class ModBlockEntities {
                     "glass_hospital_door",
                     () -> new BlockEntityType<>(
                             ModelBlockEntity::new,
-                            ModBlocks.GLASS_HOSPITAL_DOOR.get()
+                            ModBlocks.MODEL_BLOCKS.stream()
+                                    .map(block -> block.get())
+                                    .toArray(Block[]::new)
                     )
             );
 }
