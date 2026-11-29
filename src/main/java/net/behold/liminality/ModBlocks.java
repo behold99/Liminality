@@ -31,7 +31,7 @@ public class ModBlocks {
                     "multiblock_test",
                    properties -> new MultiBlockMainBlock(
                            properties,
-                           new MultiBlockDimensions(2, 2, 2)
+                           new MultiBlockDimensions(2, 1, 1)
                    ),
                     () -> BlockBehaviour.Properties.of()
             );

@@ -1,6 +1,7 @@
 package net.behold.liminality;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -8,11 +9,13 @@ import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.HorizontalDirectionalBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
 import org.jspecify.annotations.Nullable;
 
-public class MultiBlockMainBlock extends Block {
+public class MultiBlockMainBlock extends HorizontalDirectionalBlock {
 
     private final MultiBlockDimensions dimensions;
 
@@ -22,6 +25,25 @@ public class MultiBlockMainBlock extends Block {
     ) {
         super(properties);
         this.dimensions = dimensions;
+
+        registerDefaultState(
+                this.stateDefinition.any().setValue(FACING, Direction.SOUTH)
+        );
+    }
+
+    private BlockPos getStructurePos(BlockPos pos, int x, int y, int z, Direction facing) {
+        return switch (facing) {
+            case SOUTH -> pos.offset(x, y, z);
+            case NORTH -> pos.offset(-x, y, -z);
+            case EAST -> pos.offset(z, y, -x);
+            case WEST -> pos.offset(-z, y, z);
+            default -> pos;
+        };
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        builder.add(FACING);
     }
 
     public void destroyStructure(Level level, BlockPos pos) {
@@ -33,7 +55,11 @@ public class MultiBlockMainBlock extends Block {
                         continue;
                     }
 
-                    BlockPos helperPos = pos.offset(x, y, z);
+                    BlockPos helperPos = getStructurePos(
+                            pos,
+                            x, y, z,
+                            level.getBlockState(pos).getValue(FACING)
+                    );
 
                     MultiBlockHelperBlockEntity helperEntity =
                             (MultiBlockHelperBlockEntity) level.getBlockEntity(helperPos);
@@ -60,7 +86,11 @@ public class MultiBlockMainBlock extends Block {
                         continue;
                     }
 
-                    BlockPos helperPos = context.getClickedPos().offset(x, y, z);
+                    BlockPos helperPos = getStructurePos(
+                            context.getClickedPos(),
+                            x, y, z,
+                            context.getHorizontalDirection().getOpposite()
+                    );
 
                     if (!context.getLevel().isEmptyBlock(helperPos)) {
                         return null;
@@ -68,7 +98,7 @@ public class MultiBlockMainBlock extends Block {
                 }
             }
         }
-        return super.getStateForPlacement(context);
+        return defaultBlockState().setValue(FACING, context.getHorizontalDirection().getOpposite());
     }
 
 
@@ -97,7 +127,11 @@ public class MultiBlockMainBlock extends Block {
         continue;
     }
 
-    BlockPos helperPos = pos.offset(x, y , z);
+    BlockPos helperPos = getStructurePos(
+            pos,
+            x, y ,z,
+            state.getValue(FACING)
+    );
 
     level.setBlock(
             helperPos,
