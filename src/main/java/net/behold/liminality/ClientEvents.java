@@ -44,7 +44,7 @@ public class ClientEvents {
                                 case EAST -> new AABB(
                                         pos.getX(),
                                         pos.getY(),
-                                        pos.getZ(),
+                                        pos.getZ() - dimensions.width() + 1,
                                         pos.getX() + dimensions.depth(),
                                         pos.getY() + dimensions.height(),
                                         pos.getZ() + 1
