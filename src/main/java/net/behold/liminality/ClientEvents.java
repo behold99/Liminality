@@ -1,5 +1,6 @@
 package net.behold.liminality;
 
+import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
@@ -18,7 +19,12 @@ public class ClientEvents {
                             context,
                             ModBlockEntities.MODEL_BLOCK_ENTITY.get()
 
-                    )
+                    ) {
+                        @Override
+                        public AABB getRenderBoundingBox(ModelBlockEntity blockEntity) {
+                            return AABB.INFINITE;
+                        }
+                    }
             );
 
         }
