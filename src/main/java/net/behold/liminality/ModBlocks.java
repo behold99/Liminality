@@ -29,6 +29,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> TEST_BLOCK =
             registerBlock("test_block");
 
+    public static final DeferredBlock<Block> WHITE_VINYL_FLOOR =
+            registerBlock("white_vinyl_floor");
+
     public static final DeferredBlock<MultiBlockMainBlock> MULTIBLOCK_TEST =
             BLOCKS.registerBlock(
                     "multiblock_test",
