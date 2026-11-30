@@ -29,8 +29,14 @@ public class ModBlocks {
     public static final DeferredBlock<Block> TEST_BLOCK =
             registerBlock("test_block");
 
-    public static final DeferredBlock<Block> WHITE_VINYL_FLOOR =
-            registerBlock("white_vinyl_floor");
+
+
+
+
+
+
+
+
 
     public static final DeferredBlock<MultiBlockMainBlock> MULTIBLOCK_TEST =
             BLOCKS.registerBlock(
@@ -41,6 +47,16 @@ public class ModBlocks {
                    ),
                     () -> BlockBehaviour.Properties.of()
             );
+
+
+
+
+
+
+
+
+
+
 
     public static final DeferredBlock<MultiBlockHelperBlock> MULTIBLOCK_HELPER =
             BLOCKS.registerBlock(
@@ -62,7 +78,13 @@ public class ModBlocks {
 
 
 
-    private static DeferredBlock<Block> registerBlock(String name) {
+
+
+
+
+
+
+        private static DeferredBlock<Block> registerBlock(String name) {
         DeferredBlock<Block> block = BLOCKS.registerSimpleBlock(name);
 
         DeferredItem<BlockItem> item =
