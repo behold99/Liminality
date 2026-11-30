@@ -26,9 +26,8 @@ public class Liminality {
 
 
     public Liminality(IEventBus modEventBus, ModContainer modContainer) {
-        modEventBus.addListener(this::commonSetup);
 
-        modEventBus.addListener(ModBlockModels::gather);
+        modEventBus.addListener(this::commonSetup);
 
         ModBlocks.BLOCKS.register(modEventBus);
         ModBlocks.ITEMS.register(modEventBus);

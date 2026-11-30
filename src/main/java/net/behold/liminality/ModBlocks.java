@@ -22,8 +22,20 @@ public class ModBlocks {
     public static final List<DeferredItem<BlockItem>> BLOCK_ITEMS =
             new ArrayList<>();
 
+    public static final List<DeferredBlock<Block>> BASIC_BLOCKS =
+            new ArrayList<>();
+
     public static final List<DeferredBlock<ModelBlock>> MODEL_BLOCKS =
             new ArrayList<>();
+
+
+
+
+
+
+
+
+
 
     // Add new blocks here.
     public static final DeferredBlock<Block> TEST_BLOCK =
@@ -91,9 +103,7 @@ public class ModBlocks {
                 ITEMS.registerSimpleBlockItem(name, block);
 
         BLOCK_ITEMS.add(item);
-
-
-
+        BASIC_BLOCKS.add(block);
         return block;
 
 
