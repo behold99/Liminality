@@ -50,6 +50,7 @@ public class ModBlocks {
 
 
 
+
     public static final DeferredBlock<MultiBlockMainBlock> MULTIBLOCK_TEST =
             BLOCKS.registerBlock(
                     "multiblock_test",
