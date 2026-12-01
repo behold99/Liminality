@@ -44,6 +44,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> DARK_WALNUT_WAINSCOTING =
             registerBlock("dark_walnut_wainscoting");
 
+    public static final DeferredBlock<Block> RED_WALLPAPER =
+            registerBlock("red_wallpaper");
+
 
 
 
