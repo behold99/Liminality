@@ -41,6 +41,9 @@ public class ModBlocks {
     public static final DeferredBlock<Block> TEST_BLOCK =
             registerBlock("test_block");
 
+    public static final DeferredBlock<Block> DARK_WALNUT_WAINSCOTING =
+            registerBlock("dark_walnut_wainscoting");
+
 
 
 
@@ -78,15 +81,15 @@ public class ModBlocks {
                     () -> BlockBehaviour.Properties.of().noOcclusion()
             );
 
-    public static final DeferredBlock<ModelBlock> GLASS_HOSPITAL_DOOR =
-            registerModelBlock(
-                    "glass_hospital_door",
-                    new MultiBlockDimensions(4,3,1)
-            );
     public static final DeferredBlock<ModelBlock> HOSPITAL_DOUBLE_DOOR =
             registerModelBlock(
                     "hospital_double_door",
                     new MultiBlockDimensions(3,3,1)
+            );
+    public static final DeferredBlock<ModelBlock> DOOR =
+            registerModelBlock(
+                    "door",
+                    new MultiBlockDimensions(2,3,1)
             );
 
 
