@@ -50,6 +50,14 @@ public class ModBlocks {
     public static final DeferredBlock<Block> RED_WALLPAPER_TOP =
             registerBlock("red_wallpaper_top");
 
+    public static final DeferredBlock<Block> DARK_WALNUT =
+            registerBlock("dark_walnut");
+
+    public static final DeferredBlock<Block> RED_CARPET =
+            registerBlock("red_carpet");
+
+
+
 
 
 
@@ -92,9 +100,10 @@ public class ModBlocks {
                     "hospital_double_door",
                     new MultiBlockDimensions(3,3,1)
             );
-    public static final DeferredBlock<ModelBlock> DOOR =
+
+    public static final DeferredBlock<ModelBlock> DARK_WALNUT_DOOR =
             registerModelBlock(
-                    "door",
+                    "dark_walnut_door",
                     new MultiBlockDimensions(2,3,1)
             );
 

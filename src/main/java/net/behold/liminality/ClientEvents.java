@@ -1,5 +1,8 @@
 package net.behold.liminality;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -8,9 +11,24 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import com.geckolib.renderer.GeoBlockRenderer;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.neoforged.neoforge.client.event.ExtractBlockOutlineRenderStateEvent;
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 
 @EventBusSubscriber(modid = Liminality.MOD_ID, value = Dist.CLIENT)
 public class ClientEvents {
+
+    @SubscribeEvent
+    public static void registerBlockEffects(RegisterClientExtensionsEvent event) {
+        Block[] allBlocks = BuiltInRegistries.BLOCK.stream()
+                .toArray(Block[]::new);
+
+        event.registerBlock(new SilentBlockEffects(), allBlocks);
+    }
+
+    @SubscribeEvent
+    public static void hideBlockOutline(ExtractBlockOutlineRenderStateEvent event) {
+        event.setCanceled(true);
+    }
 
         @SubscribeEvent
         public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
